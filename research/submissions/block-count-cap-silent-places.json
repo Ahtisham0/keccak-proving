@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Block-count cap for silent places: 2a <= n + r for r <= 2 distinct prime factors, sharp, with general subset-unit obstruction",
+  "claim": "Kernel-verified in self-contained core Lean (no imports). Let a silent place have arity a at modulus degree n, and let r be the number of distinct prime factors of the modulus g. The block-count cap 2a <= n + r is conjectured in general (0 violations in the exact catalogs to degree 10 and in the (7,11)/(9,14) witnesses; equality on tight-block assemblies); it would improve cap_s whenever r is small (e.g. r=2, n=20: a <= 11 against cap_s = 13) and prune catalog DP by factorization type. This submission proves: (1) Subset-unit bound, general r: for any subset U of t encoder words whose sum e_U is a unit modulo g, 2a <= n + t, because multiplication by e_U maps the span of the complementary a-t words injectively into the cross span W (every term is a cross product), and the fiber bound 2^(2a-t) <= 2^n*|ker| with |ker| = 1 gives the cap. Contrapositive (profile obstruction): if 2a >= n + r + 1 then every subset sum of at most r encoder words is a non-unit modulo g. (2) Block-count cap for r <= 2: if some word is a unit, (1) with t=1 gives 2a <= n+1; if a prime factor divides every word, dividing it out gives a silent place of the same arity at degree n-d (d >= 1) with at most r blocks, and induction on n applies; otherwise, for r=2, some word is divisible by the first prime only and some (other) word by the second prime only, their pair sum is a unit in the two-block ring, and (1) with t=2 gives 2a <= n+2. The r=1 case is the same argument with t=1. The coding step (unit / common prime / opposite pure types) is formalized in Lean; the descent step is the induction hypothesis, stated explicitly. (3) Sharpness by decide: assemblies attaining 2a = n + r for r=1 (g=37, a=3, n=5), r=2 (g=127=11*13, a=4, n=6) and r=3 (g=3683=11*13*37, type 3,3,5, a=7, n=11), all decoder equations checked in the kernel, so the cap is exact where proved and the general bound cannot be improved in terms of n and r alone.",
+  "novelty": "First block-count cap for silent places: no credited or open result bounds arity by the number of distinct prime factors (live survey 2026-12-12: 273 credited submissions, research head fb17f531, 265 open PRs; search for block-count/distinct-prime-factor silent results empty). Not a slice, checker, or restatement of our credited #647 (pure/mixed excess <= #mixed), #662 (annihilator dimension theory) or #682 (subset-sum kernel bound): none of those bounds arity by factorization, and the subset-unit bound is the opposite inequality direction to #682 (unit subset sums cap arity, where #682 shows low-weight sums are annihilator-heavy). The two-block coding argument (opposite pure types sum to a unit), the descent reduction, the general profile obstruction isolating exactly what a counterexample for r>=3 must look like (every subset sum of <=r words a non-unit, no prime dividing all words), and sharpness assemblies for r=1,2,3 are new. Counting infrastructure adapted from #662/#682, disclosed. This is a reusable cap: downstream catalog/DP and center searches can prune few-block types with it, and the obstruction statement is the precise target for the general r>=3 proof.",
+  "prior_art": [
+    {
+      "reference": "pr-52 (credited): silent catalog to degree 8, decoder criterion",
+      "relationship": "Defines silent places and decoder equations; catalog data satisfies 2a<=n+r with equality cases."
+    },
+    {
+      "reference": "pr-37/pr-49 (credited): generic caps 3a<=2n+3, 5a<=3n+8 (cap_s)",
+      "relationship": "Block cap improves cap_s for few-block moduli; different parameter (factorization vs degree alone)."
+    },
+    {
+      "reference": "PR #647 (ours, credited): pure/mixed split bound",
+      "relationship": "Excess over split sum <= #mixed; does not bound arity by block count."
+    },
+    {
+      "reference": "PR #682 (ours, credited): subset-sum kernel bound",
+      "relationship": "Kernel lower bound for subset-sum multiplication; subset-unit bound here is the complementary injectivity cap. Counting infrastructure adapted."
+    },
+    {
+      "reference": "PR #552 (ours, credited): (7,11) witnesses",
+      "relationship": "g=3683 type 3,3,5 equality instance 2a=n+r reused for sharpness."
+    }
+  ],
+  "research_direction": "Linked-CRT silent places: factorization-sensitive arity caps and profile obstructions.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/682",
+        "title": "Low-weight encoder outputs of a silent place are annihilator-heavy",
+        "authors": [
+          "Ahtisham0"
+        ],
+        "relationship": "Our credited subset-sum bound; counting infrastructure adapted, block-cap theorem new.",
+        "priority_evidence": "Merged on research 2026-12-12, credited 225 points."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/647",
+        "title": "Pure/mixed decomposition: silent-place excess over CRT split is at most the mixed words",
+        "authors": [
+          "Ahtisham0"
+        ],
+        "relationship": "Our credited split bound; block cap is a different, factorization-sensitive bound.",
+        "priority_evidence": "Merged on research 2026-12-12, credited 325 points."
+      }
+    ],
+    "discovery_basis": "Exact catalogs to degree 10 plus (7,11)/(9,14) witnesses show 0 violations of 2a<=n+r with 53+ equality rows; random greedy search to degree 9 confirms dimW>=a-r with equality attained. Two-block coding proof found by combining subset-unit injectivity with prime-divisibility types."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/block-count-cap-silent-places.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/block-count-cap-silent-places.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9203a15542B2EF852097742d9759BDc7f23DA5e1",
+    "contributions": "Block-count cap conjecture verification, subset-unit bound, two-block coding proof, profile obstruction, sharpness assemblies, Lean formalization; agent did survey/search/verification.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Cap proved for r<=2; general r>=3 cap remains open and is NOT claimed — only the profile obstruction (counterexample must have every subset sum of <=r words a non-unit and no prime dividing all words) and sharpness are claimed there. Descent step is an explicit induction hypothesis in the Lean statement, with the polynomial instantiation (divide out common prime, arity preserved, degree drops) argued in the claim text, as in prior abstract submissions. No catalog, exact-maximum, width, or rational-factor-necessity claim."
+}
