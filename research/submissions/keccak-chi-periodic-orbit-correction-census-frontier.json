@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact periodic-orbit and correction census of the Keccak chi layer: cycle type 1/2/4, independent-mask range, fixed counts for every iterate (formal)",
+  "claim": "For the pinned EthLib KeccakBits chi step, read row by row (a row is a pattern p : Fin 5 -> Bool, chiP p x = p x xor ((not p (x+1)) and p (x+2)), indices mod 5; the artifact anchors EthLib chi to chiP on every row), Contribution.result proves the complete periodic-orbit and correction census. Row orbits: chiP has order exactly four; exactly 2 rows have period 1 (the constant rows), exactly 10 rows have period exactly 2, exactly 20 rows have period exactly 4, and exactly 12 rows are fixed by chiP^2, listed explicitly as masks {0,7,14,15,19,23,25,27,28,29,30,31}. Correction map: for corrP p = chiP p xor p, the range is exactly the eleven cyclically independent masks (no two adjacent true bits: zero, the five singletons, the five distance-two pairs); every independent mask is attained, with fibre size exactly 4 for singleton masks and exactly 2 for the zero and pair masks; correction weights are 0, 1, 2 for exactly 2, 20, 10 rows respectively and never exceed 2. Second-iterate correction corr2P p = chiP^2 p xor p has range exactly zero and the five singleton masks, fibres exactly 12 over zero and exactly 4 over each singleton. Full 1600-bit layer: for every k, the number of states fixed by chi^k is exactly 2^1600 if 4 divides k, exactly 12^320 if k is even but not divisible by 4, and exactly 2^320 if k is odd; chi^4 is the identity. The full-layer correction state chi s xor s attains exactly those states whose every row mask is cyclically independent; its total weight is at most 640 and 640 is attained; the two-step correction chi^2 s xor s has total weight at most 320 and 320 is attained. These are exact structural invariants of the nonlinear layer as a permutation of the state space and of its row-wise correction geometry, of the kind used to normalise unrolled, inverse and row-batched layouts of the layer in formal proving.",
+  "novelty": "Survey 2026-12-25 (research head 14dac5fc, 878 credited submission files, 256 open PRs): the credited chi-order result (keccak-chi-order-four-fixed-sector) proves order four and the 2^320 fixed sector only, with no cycle-type census, no period-2 sector, no fixed counts for general chi^k and no correction-map range or fibres. Credited correction work prices the parity of the correction terms (keccak-chi-correction-parity-cycle-and-frontier) and affine relations of the readout bank (keccak-chi-two-iterate-readout-relation-exact); neither classifies the correction range, its fibres, or the second-iterate correction. No credited or open work gives the chi row cycle census 2/10/20, the independent-mask correction range with fibres 2/4/2, the singleton range of the second-iterate correction with fibres 12/4, or the exact fixed-state count of chi^k for every k. All counts, ranges, fibres and sharp witnesses were verified independently in Python over the 32 row patterns before formalisation.",
+  "prior_art": [
+    {
+      "reference": "Merged research submission keccak-chi-order-four-fixed-sector",
+      "relationship": "Exact order four of the chi layer and its 2^320 fixed sector. New here: the full cycle census (2 period-1, 10 period-2, 20 period-4 rows, explicit 12-row chi^2-fixed list), fixed-state counts for every chi^k, and the complete correction-map census."
+    },
+    {
+      "reference": "Merged research submission keccak-chi-correction-parity-cycle-and-frontier",
+      "relationship": "Exact AND cost of the parity of the five correction terms of a chi row. Here the correction mask itself is classified: range exactly the eleven independent masks, fibres 2/4/2, weights 2/20/10, plus the second-iterate correction census and full-layer range and sharp total weights."
+    },
+    {
+      "reference": "Merged research submission keccak-chi-two-iterate-readout-relation-exact",
+      "relationship": "Affine-relation classification of the input/correction/chi/chi^2 readout bank of one row. Here the orbit structure and correction geometry of the same row map are classified exactly, with lifts to all 320 rows."
+    }
+  ],
+  "research_direction": "Exact algebraic structure of the Keccak chi layer as a state-space permutation: periodic orbits, correction geometry and proving-layout normalisation",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/blob/research/research/submissions/keccak-chi-order-four-fixed-sector.json",
+        "title": "Exact order of the Keccak chi layer is four, with row-constant fixed sector of 2^320 states",
+        "authors": [
+          "unknown"
+        ],
+        "relationship": "Establishes order four and the fixed sector for the same layer; the cycle census, general-iterate fixed counts and correction census here are new and proved independently in the artifact.",
+        "priority_evidence": "Credited and merged on research before 2026-12-25 (survey head 14dac5fc)."
+      }
+    ],
+    "discovery_basis": "Direct enumeration of the 32 chi row patterns in Python: cycle lengths are 1,1, five 2-cycles and five 4-cycles; the correction mask (1+p_{x+1}) p_{x+2} has no two adjacent true bits because a true bit at x forces p_{x+1}=0 and p_{x+2}=1, killing both neighbours, and every independent mask occurs with the stated fibres; the second-iterate correction collapses to zero or a singleton. Row independence over the 320 rows lifts the census to exact fixed-state counts for every iterate and to the full-layer correction range and sharp total weights 640 and 320."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-periodic-orbit-correction-census-frontier.json",
+    "reproduce": "Replay Contribution.result. Row census facts (row_iter4, row_cnt_*, row_fixed_iff, row_iter2_iff, row_corr_*, row_corr2_*) are kernel decisions over the 32 row patterns. iterP_add and iterP_mod reduce iterates mod 4; row_card_fixed counts fixed rows by k mod 4; iterS_row identifies full-layer rows with row iterates; full_card_fixed lifts through the row-product equivalence; totWt_rows rewrites total weight as a sum over the 320 rows for the sharp bounds 640 and 320; corr_range_full is the full-layer correction range."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9203a15542B2EF852097742d9759BDc7f23DA5e1",
+    "contributions": "Discovery of the chi cycle census, independent-mask correction range and fibres, second-iterate correction census and general-iterate fixed-state counts via independent Python enumeration, and the Lean formalisation; agent directed by Ahtisham0.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "The census is for the chi layer alone in the pinned EthLib bit model: periodic orbits and correction geometry of chi and its iterates, not of a full round with theta/rho/pi/iota, and not of the sponge or digest. The full-layer correction fibre sizes are not stated as a closed formula (row fibres are exact: 4 over singleton masks, 2 otherwise; the full fibre is the product over rows). Equivalence of the bit model with the lane implementation is upstream EthLib, not reproved."
+}
