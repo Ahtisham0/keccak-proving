@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact resiliency profile of Keccak chi/inverse-chi layers: order 319 vs 639, extremal masks 31^320 vs 11^320 (formal)",
+  "claim": "For pinned EthLib KeccakBits chi read row-wise (Pat=Fin 5->Bool, chiP row map, explicit cubic ic its two-sided inverse on every row and the full 1600-bit layer; EthLib chi anchored to chiP as final Spec conjunct), Contribution.result gives the exact correlation-immunity (resiliency) profile of every chi and inverse-chi layer component. mc/mi b = sum over 320 rows of the minimum input-mask weight of a nonzero row Walsh coefficient: chi needs weight 1 per active row, 0 inactive; inverse-chi needs weight 2 on the 11 row masks of weight>=4 or non-consecutive triples, weight 1 on other active rows (20 masks), 0 inactive. Layer Walsh factorises over 320 rows, so every nonzero coefficient has input weight >= mc b (resp. mi b), sharp for every b; exact resiliency orders mc b-1 / mi b-1. Max mc=320 attained by exactly 31^320 masks (order 319); max mi=640 by exactly 11^320 masks (order 639): inverting chi doubles max correlation-immunity order. Parseval sum_a W a b^2=2^3200 and balancedness of every nonzero component, both layers.",
+  "novelty": "Survey 2026-12-25 (research d30b49b4, 887 credited, 261 open): credited Walsh work covers chi-row dichotomy, chi-layer defect law, two/three-round spectra; open exact censuses cover chi iterates. No correlation-immunity/resiliency order of any chi or inverse-chi component, minimum-input-weight profile over all output masks, extremal counts, or chi-vs-inverse comparison is credited or open. Doubling 319->639 and counts 31^320/11^320 are new. Row facts verified in Python over all 32x32 mask pairs.",
+  "prior_art": [
+    {
+      "reference": "Merged research submission keccak-chi-layer-walsh-defect-law",
+      "relationship": "Chi-layer Walsh defect law; here exact minimum input weight for every mask of both layers, sharpness, extremal counts, Parseval."
+    },
+    {
+      "reference": "Merged research submission keccak-chi-row-walsh-hadamard-spectral-dichotomy",
+      "relationship": "Chi-row Walsh dichotomy; inverse-chi row profile and 320-row resiliency lift here are new."
+    },
+    {
+      "reference": "Merged research submission chi-inverse-algebraic-immunity",
+      "relationship": "Algebraic immunity of inverse chi; this is the correlation-immunity counterpart, max order 639, 11^320 masks."
+    }
+  ],
+  "research_direction": "Exact Fourier/resiliency structure of Keccak chi and inverse-chi layers",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/blob/research/research/submissions/keccak-chi-layer-walsh-defect-law.json",
+        "title": "Keccak chi layer Walsh defect law",
+        "authors": [
+          "unknown"
+        ],
+        "relationship": "Chi-layer Walsh structure; resiliency profile/comparison/counts here new, proved independently.",
+        "priority_evidence": "Credited and merged on research before 2026-12-25 (survey head d30b49b4)."
+      }
+    ],
+    "discovery_basis": "Python enumeration of all 32x32 row Walsh coefficients for chi/inverse-chi: chi first nonzero at input weight 1 per active row; inverse-chi weight 1 exactly for masks of weight<=2 and five consecutive triples, else weight 2 with sharp witnesses. Row independence lifts minima additively via Walsh product formula; extremal counts 31^320 / 11^320."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-inverse-chi-resiliency-profile-frontier.json",
+    "reproduce": "Replay Contribution.result: row facts are plain decisions over 32 masks in Nat encoding bridged to patterns; layer Walsh factorises over 320 rows; generic profile lemma lifts minima/sharpness/Parseval; extremal counts via row-product equivalence."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9203a15542B2EF852097742d9759BDc7f23DA5e1",
+    "contributions": "Exact chi/inverse-chi resiliency profile, 319-to-639 doubling, extremal counts via Python enumeration; Lean formalisation; agent directed by Ahtisham0.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Chi/inverse-chi layers alone in pinned EthLib bit model; not a full round (theta/rho/pi/iota), sponge or digest. Full Walsh magnitude distribution not stated (minimum input weight, sharpness, Parseval, balancedness exact). Bit-model/lane equivalence is upstream EthLib, not reproved."
+}
