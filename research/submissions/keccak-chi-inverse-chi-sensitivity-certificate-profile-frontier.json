@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact sensitivity and certificate-complexity profile of Keccak chi/inverse-chi layer components: maxima 1600, extremal masks 15^320 vs 16^320 (formal)",
+  "claim": "For pinned EthLib KeccakBits chi read row-wise (Pat=Fin 5->Bool, chiP row map, explicit cubic ic its two-sided inverse on every row; EthLib chi anchored to chiP as final Spec conjunct), C.result gives the exact sensitivity and certificate complexity of every component of the chi layer and inverse-chi layer. Both are pointwise additive over the 320 rows: sens/cert of mask b at state s equal the sum of row sens/cert. Row maximum sensitivity equals row maximum certificate complexity for every mask: chi attains 5 exactly on 15 masks (weight-2 nonadjacent, consecutive triples, weight 4), 3 on singletons, 4 otherwise nonzero; inverse-chi attains 5 exactly on 16 masks (singletons, adjacent pairs, consecutive triples, parity), 4 otherwise nonzero. Hence every layer component has sensitivity and certificate complexity at most the sum of row maxima, sharp at some input, global maximum exactly 1600 for both layers and both measures, attained by exactly 15^320 chi masks and 16^320 inverse-chi masks. Exact row sensitivity sums (average sensitivity numerator over 32 row inputs) classified by mask geometry for both layers, giving total sensitivity over all row assignments (all 2^1600 inputs) = 2^1595 times the sum of row sensitivity sums. Row classifications are encoded as packed base-6/base-128 tables over the 32 mask indices (adjacent-pair masks 3,6,12,24,17; consecutive triples 7,14,28,25,19), values identical to the geometric classification.",
+  "novelty": "Survey 2026-12-26/27 (research head 8256ff39b45e at re-check): credited Walsh/Fourier/autocorrelation/SAC laws and inverse-chi algebraic immunity cover spectral invariants; open work covers certificate/block-sensitivity of the single chi-layer parity mask, influence/noise stability of one round bit, and three-round sensitivity lower bounds. No sensitivity or certificate-complexity profile over all components of the chi or inverse-chi layer, no row-maximum equality of the two measures, no 1600 maxima with extremal counts 15^320/16^320, and no exact average-sensitivity classification is credited or open. Row tables verified in Python over all 32 masks x 32 inputs before formalisation.",
+  "prior_art": [
+    {
+      "reference": "Open PR #1890, certificate complexity and block sensitivity of Keccak chi-layer parity",
+      "relationship": "Single parity mask only; here every mask of both chi and inverse-chi layers, sensitivity included, extremal counts and average classification."
+    },
+    {
+      "reference": "Merged research submission keccak-chi-layer-strict-avalanche-frontier",
+      "relationship": "Flip counts per output position; here component sensitivity/certificate query complexity over all masks."
+    },
+    {
+      "reference": "Merged research submission chi-inverse-algebraic-immunity",
+      "relationship": "Algebraic immunity of inverse-chi components; this is the sensitivity/certificate counterpart for both layers."
+    }
+  ],
+  "research_direction": "Exact Boolean query complexity (sensitivity, certificate complexity) of Keccak chi and inverse-chi layer components",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1890",
+        "title": "Exact certificate complexity and block sensitivity of Keccak chi-layer parity",
+        "authors": [
+          "unknown"
+        ],
+        "relationship": "Parity-mask certificate complexity; all-mask chi/inverse profile, sensitivity, extremal counts here new, proved independently.",
+        "priority_evidence": "Open (not credited) at survey 2026-12-26, research head b8ed4bf1."
+      }
+    ],
+    "discovery_basis": "Python enumeration over all 32 row masks and 32 row inputs for chi and inverse-chi: row sensitivity maximum equals row certificate maximum for every mask (15 chi masks and 16 inverse masks attain 5); direct-sum additivity over disjoint rows lifts pointwise values, maxima and sharpness; extremal layer masks are row-wise extremal, counts 15^320 and 16^320."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-inverse-chi-sensitivity-certificate-profile-frontier.json",
+    "reproduce": "Replay C.result: row sensitivity/certificate facts are plain Bool-checker decisions over 32 masks in Nat encoding bridged to patterns; sensitivity additivity via single-row flip effect on the ZMod 2 component parity; certificate additivity via projection of certificates to rows and union of row certificates; totals via row-fiber counting."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9203a15542B2EF852097742d9759BDc7f23DA5e1",
+    "contributions": "Exact sensitivity/certificate profile of chi and inverse-chi layer components, maxima 1600, extremal counts 15^320 vs 16^320 via Python enumeration; Lean formalisation; agent directed by Ahtisham0.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Chi/inverse-chi layers alone in pinned EthLib bit model; not a full round (theta/rho/pi/iota), sponge or digest. Block sensitivity and decision-tree depth not stated. Bit-model/lane equivalence is upstream EthLib, not reproved."
+}
